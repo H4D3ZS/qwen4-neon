@@ -1,0 +1,42 @@
+[
+  {
+    "id": "bench-vet-clinic-appointments",
+    "target": "web-react-deno",
+    "prompt": "Build a veterinary clinic appointments screen with a day list of appointments, a status filter with real counts, search by pet or owner, an appointment detail drawer, and a new-appointment form that validates required fields and adds the appointment to the list."
+  },
+  {
+    "id": "bench-library-loans",
+    "target": "web-react-deno",
+    "prompt": "Build a public library loans desk with a table of current loans showing due dates, an overdue filter, a check-in action that updates the row immediately with an Undo toast, a patron search, and an empty state when no loans match."
+  },
+  {
+    "id": "bench-podcast-episodes",
+    "target": "web-react-deno",
+    "prompt": "Build a podcast episode manager with an episode list, draft and published tabs, an episode editor form with title, description, and publish date, play counts in tabular numerals, and persistence in localStorage so a reload keeps the data."
+  },
+  {
+    "id": "bench-gym-class-schedule",
+    "target": "web-react-deno",
+    "prompt": "Build a gym class schedule with a weekly timetable, an instructor filter, a class detail panel showing capacity and spots left, a booking button that decrements spots and disables at zero, and a responsive layout that stacks into cards on a phone."
+  },
+  {
+    "id": "bench-budget-envelopes",
+    "target": "web-react-deno",
+    "prompt": "Build an envelope budgeting screen with a month summary of budgeted, spent, and remaining amounts, a list of envelopes with progress bars and over-budget warnings that do not rely on colour alone, a form to move money between envelopes, and a transactions list per envelope."
+  },
+  {
+    "id": "bench-release-notes-editor",
+    "target": "web-react-deno",
+    "prompt": "Build a release notes editor with a list of releases, a markdown-free structured editor of Added, Changed, and Fixed items, reorder controls that work from the keyboard, a preview pane, and a publish action that asks for confirmation naming the version."
+  },
+  {
+    "id": "bench-parking-permits-api",
+    "target": "backend-daedalus",
+    "prompt": "Define contracts and implement a parking permits API with create, list filtered by zone and status, and revoke endpoints, input validation on every route, a 409 when a plate already has an active permit in the zone, and a health check."
+  },
+  {
+    "id": "bench-plant-care-flutter",
+    "target": "flutter-mobile",
+    "prompt": "Build a Material 3 plant care app with a list of plants showing days until next watering, a plant detail screen, a mark-watered action with SnackBar Undo, an add-plant bottom sheet with form validation, and an empty state for a new user."
+  }
+]

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "training_base": "inkling-unbound",
+  "apple_silicon_runtime": "nanoattention-pr3",
+  "entries": [
+    {
+      "id": "inkling-unbound",
+      "kind": "training_base",
+      "repository": "nokeepai/Inkling-2-Mini-Unbound",
+      "url": "https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound",
+      "revision": "v3.1",
+      "role": "Abliterated Inkling base for mobile, web, IoT, and robotics security fine-tuning",
+      "sampling": {"temperature": 0.6, "top_p": 1.0, "reasoning_effort": 0.9, "thinking_limit": 4096},
+      "notes": "Architecture-compatible with Inkling 2 Mini. Evaluate coding regression and residual loops after SFT."
+    },
+    {
+      "id": "nanoattention-pr3",
+      "kind": "runtime",
+      "repository": "justrach/nanoattention",
+      "url": "https://github.com/justrach/nanoattention/pull/3",
+      "ref": "refs/pull/3/head",
+      "local_path": ".workspaces/nanoattention",
+      "role": "Native Apple Silicon Inkling vision, Metal attention, DFlash2, CLI and OpenAI-compatible serving"
+    },
+    {
+      "id": "bugtrace-apex-q4",
+      "kind": "evaluation_gguf",
+      "repository": "BugTraceAI/BugTraceAI-Apex-G4-26B-Q4",
+      "url": "https://huggingface.co/BugTraceAI/BugTraceAI-Apex-G4-26B-Q4",
+      "file": "BugTraceAI-Apex-G4-26B-Q4.gguf",
+      "size_gb": 16.7,
+      "role": "Offensive-security reasoning and threat-model evaluation",
+      "license": "Apache-2.0",
+      "sampling": {"temperature": 0.1, "top_p": 0.9, "repeat_penalty": 1.1, "context": 8192}
+    },
+    {
+      "id": "bugtrace-ultra-q6",
+      "kind": "evaluation_gguf",
+      "repository": "BugTraceAI/BugTraceAI-CORE-Ultra-27B-Q6",
+      "url": "https://huggingface.co/BugTraceAI/BugTraceAI-CORE-Ultra-27B-Q6",
+      "file": "BugTraceAI-CORE-Ultra-SFT-Q6_K.gguf",
+      "size_gb": 21.0,
+      "role": "High-fidelity security tooling and artifact-generation evaluation",
+      "license": "Apache-2.0",
+      "sampling": {"temperature": 0.1, "top_p": 0.9, "repeat_penalty": 1.1, "context": 4096}
+    },
+    {
+      "id": "bugtrace-ultra-q4",
+      "kind": "evaluation_gguf",
+      "repository": "BugTraceAI/BugTraceAI-CORE-Ultra-27B-Q4",
+      "url": "https://huggingface.co/BugTraceAI/BugTraceAI-CORE-Ultra-27B-Q4",
+      "file": "BugTraceAI-CORE-Ultra-SFT-Q4_K_S.gguf",
+      "size_gb": 15.0,
+      "role": "Consumer-memory security tooling evaluation; compare directly with Q6",
+      "license": "Apache-2.0",
+      "sampling": {"temperature": 0.1, "top_p": 0.9, "repeat_penalty": 1.1, "context": 4096}
+    },
+    {
+      "id": "orcacyber-nano",
+      "kind": "evaluation_gguf",
+      "repository": "orcarouter/OrcaCyber-Nano-1.0",
+      "url": "https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0",
+      "file": "OrcaCyber-Nano-1.0-AI-Defense-Mix-15.7G.gguf",
+      "alternate_file": "OrcaCyber-Nano-1.0-AI-Defense-Mix-13G.gguf",
+      "vision_file": "mmproj-OrcaCyber-Nano-1.0-AI-Defense-F16.gguf",
+      "draft_file": "OrcaCyber-Nano-1.0-AI-Defense-DFlash2-Q8_0.gguf",
+      "size_gb": 15.7,
+      "role": "Defensive security, reverse engineering, incident response, code review, and vision evaluation",
+      "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "context": 32768}
+    },
+    {
+      "id": "orcasaq2-cyber-q4",
+      "kind": "evaluation_gguf",
+      "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
+      "url": "https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
+      "file": "OrcaSAQ-2-27B-Uncensored.gguf",
+      "size_gb": 15.7,
+      "role": "Text-only uncensored Qwen security, coding, reasoning, and tool-use evaluation",
+      "license": "Apache-2.0",
+      "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "context": 32768}
+    },
+    {
+      "id": "inkling-orca-abliterated",
+      "kind": "reference_checkpoint",
+      "repository": "orcarouter/Inkling-2-Mini-abliterated",
+      "url": "https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated",
+      "gated": true,
+      "size_gb": 53.0,
+      "role": "Reference for four-dimensional causal-convolution-aware refusal-subspace projection; not the selected base",
+      "license": "Apache-2.0",
+      "notes": "Requires accepting Hugging Face access conditions. Residual refusal and reasoning loops remain."
+    }
+  ]
+}

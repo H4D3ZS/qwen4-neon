@@ -1,0 +1,124 @@
+# Distilling Frontier UI & Full-Stack Craft Into a 9B Local Model
+
+This pipeline turns a **9B local model** (`Qwen3.5-9B`, `MiMo-V2.6-Distill-Qwen-9B`) into a domain-specialized **Daedalus Stitch + Anti-Slop** engine that fits in **~5.6 GB RAM (`Q4_K_M`)** on a **16 GB Mac mini** at **40–50 tok/s**.
+
+---
+
+## Why Layered Prompting + Compiler-Gated LoRA Works on 9B
+
+1. **Zero Train/Inference Skew (`compose_layered_system_prompt`):**
+   Both live Studio turns and `harness-cli distill` build the **exact same 4-layer Zone-1 prefix**:
+   - **Layer 0 (Emission Protocol):** Lossless ```` ```file:<path> ```` blocks (eliminates JSON string-escaping errors).
+   - **Layer 1 (`specs/MEMORY.md` + `.daedalus/MEMORY.md`):** Compiler laws + [`miqdadbadjuber/anti-slop`](https://github.com/miqdadbadjuber/anti-slop) Hard Gate + [`GoogleChrome/modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance) Baseline rules.
+   - **Layer 2 (`specs/architectures/<target>.md`):** Per-stack architecture layer (`web-react-deno`, `web-astro-deno`, `web-nextjs-deno`, `flutter-mobile`, `backend-daedalus`, `rust-cargo`), including pre-built Stitch UI primitives (`src/components/ui/kit.tsx`) and 6 `[data-theme]` palettes.
+   - **Layer 3 (`specs/skills/*.md`):** Scored domain skill (`stitch-frontend-design`, `vercel-react-guidelines`, `modern-web-chrome`, `anti-slop`).
+2. **Response-Only Loss Masking (`train_on_responses_only`):**
+   `train_unsloth_9b.py` masks gradient updates on the system/user prompt so 100% of the `r=32` LoRA parameters learn clean multi-file composition, semantic token usage, and realistic copy.
+3. **DPO Slop & Compile-Error Rejection:**
+   `daedalus_9b_dpo.jsonl` pairs verified `chosen` outputs against `rejected` outputs containing AI slop (`—` em-dashes, `"seamless/unlock"` hype, raw `bg-slate-900`, unclosed fences, missing value imports).
+
+---
+
+## Teacher Squeeze: Many Teachers, One Judge
+
+`distill teach` has several teacher models attempt every curriculum brief. Each attempt is built, then scored by the deterministic Ship Gate and Design Lint. Only an attempt that builds, has no blockers, and clears the score bar becomes a gold example; clearly worse attempts become "prefer this over that" pairs with the reason recorded. The student never learns from a teacher's unchecked output.
+
+```bash
+# Any OpenAI-compatible server is a teacher: llama.cpp, LM Studio, Ollama, vLLM, or a hosted API.
+cargo run -p harness-cli -- distill teach \
+  --teacher "qwen27=http://localhost:8888/v1|Qwen3.8-27B" \
+  --teacher "gemma31=http://192.168.1.50:1234/v1|gemma-4-31B-it" \
+  --teacher "gem=cloud:gemini" \
+  --attempts 2 --min-ship 80 --min-design 85
+
+cargo run -p harness-cli -- distill teach --dry-run     # plan and turn count, no model called
+cargo run -p harness-cli -- distill teach --filter flutter --limit 5
+```
+
+- Output is appended to `training/out/teacher_sft.jsonl`, `teacher_dpo.jsonl`, and `teach_log.jsonl`, so a run can be stopped and resumed; briefs that already have a gold example are skipped unless `--redo`.
+- The run ends with a teacher leaderboard (attempts, built, chosen as gold): measured evidence of which teacher is worth its compute on your briefs.
+- `distill export` merges teacher output with seeds, gate-passing workspaces, and tournament or Stitch preference pairs, and writes `dataset_manifest.json` with counts by source, target, and teacher plus a readiness note.
+- `training/curriculum.json` holds 59 briefs across React, Flutter, Expo, Astro, Next.js, backend, and Rust.
+
+### Teachers and students (licence and size checked on Hugging Face, 2026-11-25)
+
+| Role | Model | Size | Licence |
+|---|---|---|---|
+| Teacher | `Qwen/Qwen3.8-27B` | 27.8B | Apache-2.0 |
+| Teacher | `thinkingmachines/Inkling-2-Mini` | 26.4B | Apache-2.0 |
+| Teacher | `google/gemma-4-31B-it` | 31.3B | Apache-2.0 |
+| Teacher | `mistralai/Devstral-Small-2-24B-Instruct-2512` | 24.0B | Apache-2.0 |
+| Student (`--student qwen`) | `Qwen/Qwen3.5-9B` | 9.7B | Apache-2.0 |
+| Student (`--student mimo`) | `XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | 9.4B | MIT |
+| Student (`--student omnicoder`) | `Tesslate/OmniCoder-9B` | 9.4B | Apache-2.0 |
+| Student (`--student gemma`) | `google/gemma-4-12B-it` | 12.0B | Apache-2.0 |
+
+A 27B to 31B teacher at 4-bit needs roughly 17 to 20 GB, so it will not run well on a 16 GB Mac mini. Point `--teacher` at a larger machine on your network or a hosted endpoint; the student trains and runs on the small machine.
+
+---
+
+## Step-by-Step Workflow
+
+### 1. Export Seed + Workspace Gold Dataset (Offline, Instant)
+```bash
+cargo run -p harness-cli -- distill export
+```
+Generates:
+- `training/out/daedalus_9b_sft.jsonl` — ChatML `messages` ready for **Unsloth Studio → Train** or `train_unsloth_9b.py`
+- `training/out/daedalus_9b_dpo.jsonl` — DPO `(prompt, chosen, rejected)` pairs
+
+### 2. (Optional) Synthesize More Teacher Trajectories via Gemini / Claude
+Every candidate generated by the teacher is compiled & typechecked through `TargetPlugin::verify()` (`vite build` + `deno check --sloppy-imports` / `cargo check`) — broken outputs are automatically discarded or turned into DPO `rejected` pairs:
+```bash
+GEMINI_API_KEY="AIza..." cargo run -p harness-cli -- distill synthesize --cloud-provider gemini
+```
+
+### 3. Fine-Tune & Export `Q4_K_M` GGUF for Your 16GB Mac Mini
+- **Option A — Inside Unsloth Studio UI (`Train` tab on your Mac):**
+  1. Open **Unsloth Studio → Train**
+  2. Base Model: `unsloth/Qwen3.5-9B`
+  3. Dataset: Upload `training/out/daedalus_9b_sft.jsonl`
+  4. LoRA Rank: `32`, Max Length: `16384`, Epochs: `3`, Export GGUF: `Q4_K_M`
+- **Option B — Headless Script (Colab / CUDA / Unsloth CLI):**
+  ```bash
+  python training/train_unsloth_9b.py \
+    --base-model unsloth/Qwen3.5-9B \
+    --sft-data training/out/daedalus_9b_sft.jsonl \
+    --dpo-data training/out/daedalus_9b_dpo.jsonl \
+    --export-gguf q4_k_m
+  ```
+
+### 4. Benchmark Before vs. After With `harness-cli eval`
+```bash
+cargo run -p harness-cli -- eval \
+  --local-url http://localhost:8888/v1 \
+  --local-model daedalus-qwen9b-stitch \
+  --compact-mode \
+  --output training/out/eval_9b_after.json
+```
+
+---
+
+### 5. KV-Cache 1M-Context Local Server & LittleBit-2 Sub-1-Bit Research Track
+
+1. **16 GB Mac Mini High-Context Serving (`three.dev` 130TB → 890MB stack):**
+   Daedalus Studio automatically sends `"cache_prompt": true` + `"slot_id": 0` to `localhost` endpoints so your Zone-1 prefix stays warm across turns. Launch `llama-server` with FlashAttention + quantized KV cache:
+   ```bash
+   chmod +x training/launch_local_kv_server.sh
+   ./training/launch_local_kv_server.sh /path/to/daedalus-qwen9b-stitch-Q4_K_M.gguf 131072 q8_0
+   ```
+2. **Sub-1-Bit Compression (`LittleBit` NeurIPS 2025 + `LittleBit-2` ICML 2026):**
+   Compress a fine-tuned 9B teacher down to **0.1–0.75 BPW (<1.5 GB)** using Dual-SVID + Joint-ITQ orthogonal latent geometry alignment + Teacher→Student Logit KL QAT:
+   ```bash
+   # Verify Joint-ITQ Spectral Energy Gain & MSE reduction on CPU:
+   python3 training/littlebit2_quantize.py --self-test
+
+   # Run full Teacher->Student sub-1-bit QAT distillation (CUDA/MPS):
+   python3 training/littlebit2_quantize.py \
+     --teacher-model training/out/daedalus-qwen9b-stitch/lora_adapter \
+     --sft-data training/out/daedalus_9b_sft.jsonl \
+     --target-bpw 0.5 \
+     --itq-iters 25 \
+     --qat-steps 400
+   ```
+

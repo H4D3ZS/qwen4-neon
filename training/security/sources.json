@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "repository": "anthropics/claude-plugins-official",
+      "ref": "main",
+      "license": "LicenseRef-Anthropic-Proprietary",
+      "license_path": "plugins/claude-security/LICENSE",
+      "usage": "reference_only",
+      "domains": ["shared", "mobile", "web", "iot", "robotics"],
+      "include": ["plugins/claude-security/**/*.md", "plugins/claude-security/**/*.yaml", "plugins/claude-security/**/*.json"]
+    },
+    {
+      "repository": "trailofbits/skills",
+      "ref": "main",
+      "license": "CC-BY-SA-4.0",
+      "domains": ["shared", "mobile", "web", "iot", "robotics"],
+      "include": ["plugins/**/*.md", "plugins/**/*.yaml", "plugins/**/*.json"]
+    },
+    {
+      "repository": "swisskyrepo/PayloadsAllTheThings",
+      "ref": "master",
+      "license": "MIT",
+      "domains": ["shared", "web"],
+      "include": ["**/*.md"]
+    },
+    {
+      "repository": "OWASP/CheatSheetSeries",
+      "ref": "master",
+      "license": "CC-BY-SA-4.0",
+      "domains": ["shared", "mobile", "web", "iot"],
+      "include": ["cheatsheets/**/*.md"]
+    },
+    {
+      "repository": "OWASP/wstg",
+      "ref": "master",
+      "license": "CC-BY-SA-4.0",
+      "domains": ["web"],
+      "include": ["document/**/*.md"]
+    },
+    {
+      "repository": "OWASP/owasp-mastg",
+      "ref": "master",
+      "license": "CC-BY-SA-4.0",
+      "domains": ["mobile"],
+      "include": ["Document/**/*.md", "docs/**/*.md", "weaknesses/**/*.md", "tests/**/*.md"]
+    },
+    {
+      "repository": "OWASP/owasp-masvs",
+      "ref": "master",
+      "license": "CC-BY-SA-4.0",
+      "domains": ["mobile"],
+      "include": ["Document/**/*.md", "docs/**/*.md"]
+    },
+    {
+      "repository": "V33RU/awesome-connected-things-sec",
+      "ref": "main",
+      "license": "CC0-1.0",
+      "domains": ["iot", "robotics"],
+      "include": ["docs/**/*.md"]
+    },
+    {
+      "repository": "vmayoral/robot_hacking_manual",
+      "ref": "master",
+      "license": "Apache-2.0",
+      "domains": ["robotics"],
+      "include": ["**/*.md"]
+    },
+    {
+      "repository": "ros2/sros2",
+      "ref": "rolling",
+      "license": "Apache-2.0",
+      "domains": ["robotics"],
+      "include": ["**/*.md", "**/*.rst"]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# build artifacts, venvs, large data — keep datasets/weights on Hugging Face, not git
+training/out/
+out/
+__pycache__/
+*.pyc
+*venv*/
+.ipynb_checkpoints/
+.DS_Store
+# model weights / data — never commit
+*.gguf
+*.safetensors
+*.bin
+*.jsonl
+*.tgz
+*.zip

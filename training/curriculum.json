@@ -1,0 +1,297 @@
+[
+  {
+    "id": "fintech-treasury-obsidian",
+    "target": "web-react-deno",
+    "prompt": "Build a multi-currency corporate treasury console for B2B finance teams using the obsidian-emerald theme, KPI sparkline cards, an interactive cashflow trend chart with timeframe tabs, account allocation donut, and a searchable wire ledger that opens a slide-over approval drawer."
+  },
+  {
+    "id": "editorial-roastery-ops",
+    "target": "web-react-deno",
+    "prompt": "Build a specialty coffee wholesale order & roast batch manager using the editorial-warm theme with harvest lot inventory metrics, weekly roast volume bar chart, status filter tabs, and a New Roast Batch modal form."
+  },
+  {
+    "id": "ai-eval-observability-violet",
+    "target": "web-react-deno",
+    "prompt": "Build an LLM latency & prompt regression workbench using the midnight-violet theme with p95 latency and pass-rate KPIs, AreaTrendChart across model checkpoints, and an interactive trace table with a SlideOverDrawer diff inspector."
+  },
+  {
+    "id": "fleet-telemetry-amber",
+    "target": "web-react-deno",
+    "prompt": "Build an autonomous warehouse AMR robot fleet monitor using the cyber-amber theme with battery health KPIs, zone utilization breakdown, alert filter pills, and a unit diagnostic drawer with pause/dispatch controls."
+  },
+  {
+    "id": "swiss-architecture-crm",
+    "target": "web-react-deno",
+    "prompt": "Build an architectural studio project fee & milestone tracker using the swiss-mono theme with retainer burn KPIs, phase billing chart, client search, and a deliverable sign-off drawer."
+  },
+  {
+    "id": "mobile-transit-pass-wallet",
+    "target": "web-react-deno",
+    "prompt": "Build a mobile-first commuter transit card & fare wallet inside MobileShell with tap-to-ride pass card, instant top-up BottomSheet, weekly ride bar chart, and trip history filter."
+  },
+  {
+    "id": "astro-developer-changelog",
+    "target": "web-astro-deno",
+    "prompt": "Build a fast developer infrastructure product site and release changelog in Astro with semantic CSS variables, benchmark comparison table with tabular-nums, and native details/dialog release notes."
+  },
+  {
+    "id": "nextjs-incident-status-portal",
+    "target": "web-nextjs-deno",
+    "prompt": "Build a Next.js App Router service health & incident postmortem portal with Server Component uptime summary, interactive client component region filter, and /api/incidents JSON route handler."
+  },
+  {
+    "id": "daedalus-invoice-ledger-api",
+    "target": "backend-daedalus",
+    "prompt": "Build a contract-first invoice & ledger REST API on Deno.serve with contracts/api.schema.json, GET /health, GET/POST /api/invoices, PATCH /api/invoices/:id/pay, input validation, and structured JSON error envelopes."
+  },
+  {
+    "id": "flutter-field-inspection-bloc",
+    "target": "flutter-mobile",
+    "prompt": "Build a Flutter Material 3 solar array field inspection app using BLoC/Cubit state management (`lib/state/`) with immutable WorkOrder models, Sliver summary header, filterable checklist, and a modal bottom sheet to log voltage readings."
+  },
+  {
+    "id": "expo-fintech-wallet-zustand",
+    "target": "mobile-react-native",
+    "prompt": "Build an obsidian-emerald React Native Expo Router corporate card wallet using Zustand for normalized card & filter state (`src/store/useWalletStore.ts`), TanStack Query hooks, FlatList transactions with tabular-nums, and a slide-up Transfer modal."
+  },
+  {
+    "id": "rust-timeseries-rollup",
+    "target": "rust-cargo",
+    "prompt": "Build a deterministic Rust telemetry window aggregator library and CLI that parses NDJSON metric events, computes per-service p50/p95/error-rate rollups, and verifies edge cases with unit tests."
+  },
+  {
+    "id": "signup-onboarding-wizard",
+    "target": "web-react-deno",
+    "prompt": "Build a four-step team onboarding wizard (account, workspace, invite teammates, review) with named step progress, per-field validation on blur with specific fix messages, a live password requirement checklist, back navigation that keeps every value, and a review step whose sections link back to edit."
+  },
+  {
+    "id": "checkout-shipping-payment",
+    "target": "web-react-deno",
+    "prompt": "Build a checkout flow for a specialty tea shop with a cart summary, shipping address form using correct autocomplete and input modes, delivery method radio cards, a card payment form with inline error states, an order review, and a confirmation screen stating what happens next."
+  },
+  {
+    "id": "settings-account-nordic",
+    "target": "web-react-deno",
+    "prompt": "Build an account settings area using the nordic-cobalt theme with a left sub-navigation (Profile, Security, Notifications, Billing), forms that save per section with optimistic feedback and an Undo toast, a danger zone whose delete button names the workspace, and state that survives a reload via localStorage."
+  },
+  {
+    "id": "support-ticket-intake",
+    "target": "web-react-deno",
+    "prompt": "Build a customer support ticket intake form with category select, priority segmented control, a description textarea with character count, file attachment chips, an error summary that links to each invalid field on submit, and a success state showing the ticket reference and expected reply time."
+  },
+  {
+    "id": "orders-async-states",
+    "target": "web-react-deno",
+    "prompt": "Build a wholesale orders screen that loads from a mock async API module with a layout-shaped skeleton, a first-use empty state, a no-results state that echoes the search and offers Clear filters, an error state with Retry that keeps stale rows visible, and optimistic status changes that roll back on failure."
+  },
+  {
+    "id": "file-upload-manager",
+    "target": "web-react-deno",
+    "prompt": "Build a document upload manager with a drop zone, per-file progress bars, cancel and retry per file, a size-limit error explained in plain words, a completed list with relative timestamps, and a bulk delete that happens immediately with an Undo toast."
+  },
+  {
+    "id": "notification-inbox",
+    "target": "web-react-deno",
+    "prompt": "Build a notification inbox with All, Unread, and Mentions tabs showing real counts, grouped-by-day sections, mark-as-read on open, a bulk Mark all read with Undo, keyboard navigation between rows, and URL-synced tab and selection so reload and back restore the view."
+  },
+  {
+    "id": "saas-revenue-analytics",
+    "target": "web-react-deno",
+    "prompt": "Build a subscription revenue analytics view with MRR, net retention, churn, and ARPU figures each showing a delta against a named period, a revenue trend chart with 30/90/365 day tabs and a hover crosshair tooltip, a plan mix donut limited to four segments, and an accessible data table alternative for the chart."
+  },
+  {
+    "id": "energy-usage-monitor-amber",
+    "target": "web-react-deno",
+    "prompt": "Build a building energy monitor using the cyber-amber theme with live load figures in tabular numerals, an hourly consumption bar chart that starts at zero, a labelled peak annotation, a zone comparison of horizontal bars sorted by value, and a date range control wired to real mock data."
+  },
+  {
+    "id": "marketing-funnel-report",
+    "target": "web-react-deno",
+    "prompt": "Build a campaign funnel report with stage conversion bars labelled directly, a cohort retention heatmap using a single-hue lightness ramp, channel filters as toggle buttons with pressed state, compact number formatting through Intl, and loading, empty, and error states for every chart."
+  },
+  {
+    "id": "ai-support-assistant",
+    "target": "web-react-deno",
+    "prompt": "Build a support assistant chat with an auto-growing composer where Enter sends and Shift+Enter breaks the line, a Stop button during streaming from a mock token stream, a Jump to latest pill when scrolled up, source citation chips that open the quoted passage, and per-message copy, regenerate, and feedback actions."
+  },
+  {
+    "id": "ai-document-rewrite",
+    "target": "web-react-deno",
+    "prompt": "Build a document editor with inline AI actions (Rewrite, Shorten, Fix grammar) on selected text that return a diff with accept and reject per change, an undo for every AI edit, a labelled progress line while the mock model works, and a clear error with Retry when the request fails."
+  },
+  {
+    "id": "ai-agent-task-runner",
+    "target": "web-react-deno",
+    "prompt": "Build an agent task console that shows a step list with the current step, elapsed time, and collapsible tool-call chips with inputs and results, pauses for explicit confirmation before a destructive step showing exactly what will change, and keeps the partial transcript when a run is cancelled."
+  },
+  {
+    "id": "project-workspace-shell",
+    "target": "web-react-deno",
+    "prompt": "Build a project management workspace shell with a collapsible grouped sidebar using aria-current, breadcrumbs from depth three, a Cmd/Ctrl+K command palette searching pages and actions, routed pages with a designed not-found route and an error boundary, and page titles that update per route."
+  },
+  {
+    "id": "knowledge-base-docs",
+    "target": "web-react-deno",
+    "prompt": "Build a knowledge base with a searchable article list, category sidebar, article view with a table of contents that tracks scroll, previous and next links, a skip link to main content, and focus moved to the article heading on navigation."
+  },
+  {
+    "id": "multi-tenant-admin",
+    "target": "web-react-deno",
+    "prompt": "Build a multi-tenant admin console with a workspace switcher, role-aware navigation that hides what a member cannot do, a members table with invite and role change, and an audit log with filters stored in the URL."
+  },
+  {
+    "id": "kanban-sprint-board",
+    "target": "web-react-deno",
+    "prompt": "Build a sprint kanban board with four columns, cards showing assignee and estimate, a move-to menu on every card as the keyboard alternative to dragging, a quick-add form per column, a card detail drawer, and comfortable and compact density modes."
+  },
+  {
+    "id": "data-grid-inventory",
+    "target": "web-react-deno",
+    "prompt": "Build a warehouse inventory data grid with sortable columns, a sticky header and first column, row selection with bulk actions, inline quantity editing with validation, column visibility controls, and a card layout below 640px instead of a squeezed table."
+  },
+  {
+    "id": "storefront-ceramics-editorial",
+    "target": "web-react-deno",
+    "prompt": "Build a ceramics studio storefront using the editorial-warm theme with a serif display hero, a product grid using container queries, filter chips with counts, a product detail view with a variant selector, and a cart drawer whose totals update in tabular numerals."
+  },
+  {
+    "id": "booking-calendar-clinic",
+    "target": "web-react-deno",
+    "prompt": "Build a physiotherapy clinic booking screen with a week calendar of available slots, practitioner filter, a booking form in a bottom sheet on mobile and a side panel on desktop, conflict validation, and a confirmation stating date, time, and location."
+  },
+  {
+    "id": "portfolio-architect-mono",
+    "target": "web-react-deno",
+    "prompt": "Build an architecture practice portfolio using the swiss-mono theme with a strict grid, large display type, a project index with year and typology filters, a project detail page with an image sequence and specifications table, and view transitions between index and detail with a reduced-motion fallback."
+  },
+  {
+    "id": "habit-tracker-web-dark",
+    "target": "web-react-deno",
+    "prompt": "Build a habit tracker with light and dark themes driven by OKLCH tokens and a data-theme attribute, a today checklist with streak counts, a 12-week completion heatmap, an add-habit form, and persistence in localStorage."
+  },
+  {
+    "id": "accessible-data-entry",
+    "target": "web-react-deno",
+    "prompt": "Build a patient intake form that meets WCAG 2.2 AA: visible labels, grouped fieldsets with legends, 24px minimum targets, a focus-visible ring on every control, errors linked with aria-describedby, a live region announcing save status, and full keyboard operation including the date fields."
+  },
+  {
+    "id": "pricing-comparison-landing",
+    "target": "web-react-deno",
+    "prompt": "Build a pricing page for a time-tracking product with a monthly and annual toggle that updates every figure, three plans with one recommended, a feature comparison table that stays readable on mobile, an FAQ built with details elements, and factual copy with no hype words."
+  },
+  {
+    "id": "flutter-habit-streaks-cubit",
+    "target": "flutter-mobile",
+    "prompt": "Build a Material 3 habit tracker using Cubit with a ColorScheme.fromSeed theme and an AppTokens ThemeExtension, daily habit cards with streak counts in tabular figures, a NavigationBar with three destinations, an add-habit modal bottom sheet with form validation, and an empty state for a new user."
+  },
+  {
+    "id": "flutter-expense-riverpod",
+    "target": "flutter-mobile",
+    "prompt": "Build a multi-currency expense tracker using Riverpod with AsyncValue loading, error, and data states, a sliver summary header, category filter chips, a transaction list with Dismissible rows that restore through a SnackBar Undo, and an add-expense sheet."
+  },
+  {
+    "id": "flutter-recipe-adaptive",
+    "target": "flutter-mobile",
+    "prompt": "Build a recipe browser that adapts by window size: a NavigationBar and single pane under 600dp, a NavigationRail from 600dp, and a list-detail layout from 840dp, with a searchable recipe list, detail view with ingredients and steps, and Hero transitions that respect disableAnimations."
+  },
+  {
+    "id": "flutter-delivery-tracking",
+    "target": "flutter-mobile",
+    "prompt": "Build a parcel delivery tracking app using BLoC with a shipment list, a detail screen with a vertical status timeline, pull-to-refresh, network images with loading and error builders, and tooltips and semantic labels on every icon button."
+  },
+  {
+    "id": "flutter-fitness-dashboard",
+    "target": "flutter-mobile",
+    "prompt": "Build a fitness dashboard with weekly activity bars drawn with CustomPaint, three metric cards using tonal surface containers instead of shadows, a SegmentedButton for week, month, and year, and a workout log list with an empty state."
+  },
+  {
+    "id": "flutter-notes-provider",
+    "target": "flutter-mobile",
+    "prompt": "Build a notes app using Provider with a searchable grid, a note editor that autosaves, tags as filter chips, a delete action with SnackBar Undo, light and dark themes following the system, and persistence through shared preferences."
+  },
+  {
+    "id": "flutter-onboarding-auth",
+    "target": "flutter-mobile",
+    "prompt": "Build a sign-in and onboarding flow with validated email and password fields using the correct keyboard types and autofill hints, a show-password toggle, a three-page onboarding PageView with a skip action, and error messages that say how to fix the problem."
+  },
+  {
+    "id": "flutter-settings-getx",
+    "target": "flutter-mobile",
+    "prompt": "Build a settings screen using GetX with grouped ListTiles, switches that apply immediately, a theme mode selector, a language picker in a bottom sheet, and a destructive sign-out that asks for confirmation naming the account."
+  },
+  {
+    "id": "expo-habit-journal-zustand",
+    "target": "mobile-react-native",
+    "prompt": "Build a daily journal app with Expo Router tabs, a Zustand store persisted to AsyncStorage, an entry list grouped by month, a compose screen with a growing text input, mood selection chips with accessibility state, and an empty state for the first entry."
+  },
+  {
+    "id": "expo-grocery-list",
+    "target": "mobile-react-native",
+    "prompt": "Build a shared grocery list app with sections by aisle, swipe to complete with an Undo banner, an add-item sheet with quantity stepper, accessibilityLabel and accessibilityRole on every pressable, and 44pt minimum touch targets."
+  },
+  {
+    "id": "expo-transit-departures",
+    "target": "mobile-react-native",
+    "prompt": "Build a transit departures app with a favourites screen, a stop detail screen that polls a mock API with loading, error, and stale states, pull to refresh, and relative departure times in tabular numerals."
+  },
+  {
+    "id": "expo-workout-timer",
+    "target": "mobile-react-native",
+    "prompt": "Build an interval workout timer with a configurable work and rest setup form, a large countdown display, start, pause, and reset controls with pressed states, haptic feedback on phase change, and a history list of completed sessions."
+  },
+  {
+    "id": "astro-product-docs",
+    "target": "web-astro-deno",
+    "prompt": "Build a documentation site for an API client with a sidebar section tree, a content page with a table of contents, code blocks with a language label and copy button, previous and next links, a skip link, and zero client JavaScript outside the copy button."
+  },
+  {
+    "id": "astro-agency-landing",
+    "target": "web-astro-deno",
+    "prompt": "Build a design agency landing page with a serif display hero using a fluid clamp type scale, a selected-work grid, a services section with real specifics instead of feature icons, a contact form with validation, and scroll-driven reveals that are disabled under reduced motion."
+  },
+  {
+    "id": "astro-conference-schedule",
+    "target": "web-astro-deno",
+    "prompt": "Build a conference site with a day-tabbed schedule, track filters, speaker cards, a session detail page, and a responsive layout that turns the schedule table into stacked cards on mobile."
+  },
+  {
+    "id": "nextjs-saas-waitlist-admin",
+    "target": "web-nextjs-deno",
+    "prompt": "Build a launch waitlist with an App Router landing page, a signup form backed by a route handler with server-side validation and clear error responses, a loading state per route segment, and an admin table of signups with search."
+  },
+  {
+    "id": "nextjs-knowledge-search",
+    "target": "web-nextjs-deno",
+    "prompt": "Build an internal knowledge search with a server-rendered results page driven by URL search params, filter facets, result highlighting, an empty state that echoes the query, and a designed not-found page."
+  },
+  {
+    "id": "nextjs-invoice-portal",
+    "target": "web-nextjs-deno",
+    "prompt": "Build a client invoice portal with an invoices list, status filters in the URL, an invoice detail route with a printable layout, a pay action that updates optimistically, and error and loading files for each route segment."
+  },
+  {
+    "id": "daedalus-booking-api",
+    "target": "backend-daedalus",
+    "prompt": "Define OpenAPI contracts and implement a clinic booking API with practitioners, slots, and appointments, conflict detection returning RFC 9457 problem details, role guards for admin and staff, input validation on every route, and a health check."
+  },
+  {
+    "id": "daedalus-notifications-api",
+    "target": "backend-daedalus",
+    "prompt": "Implement a notifications service API with create, list with cursor pagination and unread filter, mark read, and bulk mark read endpoints, strict request validation, per-tenant scoping, and audit logging of every write."
+  },
+  {
+    "id": "daedalus-inventory-api",
+    "target": "backend-daedalus",
+    "prompt": "Implement a warehouse inventory API with items, stock movements, and low-stock alerts, transactional stock updates that reject negative balances, idempotency keys on writes, and validated query filters."
+  },
+  {
+    "id": "rust-csv-reconcile-cli",
+    "target": "rust-cargo",
+    "prompt": "Build a command-line tool that reconciles two CSV ledgers by transaction id, reports matched, missing, and mismatched rows with exit codes for CI, uses thiserror for domain errors, and includes unit tests for the matching logic."
+  },
+  {
+    "id": "rust-log-summarizer-cli",
+    "target": "rust-cargo",
+    "prompt": "Build a command-line log summarizer that reads JSON lines from a file or stdin, groups by level and service, prints the slowest requests with tabular alignment, supports a time window flag, and tests its parsing and aggregation."
+  }
+]

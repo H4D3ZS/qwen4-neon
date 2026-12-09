@@ -1,0 +1,98 @@
+{
+  "captured_at": "2026-11-29",
+  "external_root": "/Volumes/WD-SSD/Caches/daedalus-lab/references",
+  "sources": [
+    {
+      "repository": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "local_path": "/Volumes/WD-SSD/Caches/daedalus-lab/references/anthropics-skills",
+      "markdown_files": 138,
+      "license_filtered_markdown_files": 133,
+      "license": "Apache-2.0 under each accepted skill's LICENSE.txt",
+      "exclusions": [
+        {
+          "path": "skills/doc-coauthoring",
+          "markdown_files": 1,
+          "reason": "No skill-local license grant; reference only, not training or adaptation"
+        }
+      ],
+      "notices": "Retain THIRD_PARTY_NOTICES.md. Its GPL notice concerns bundled FFmpeg software; no FFmpeg or other third-party code is imported into the prompt corpus.",
+      "priority_candidates": [
+        "skills/frontend-design/SKILL.md",
+        "skills/webapp-testing/SKILL.md",
+        "skills/web-artifacts-builder/SKILL.md",
+        "skills/theme-factory/SKILL.md",
+        "skills/skill-creator/SKILL.md"
+      ]
+    },
+    {
+      "repository": "anthropics/claude-plugins-official",
+      "url": "https://github.com/anthropics/claude-plugins-official",
+      "commit": "0fbfda5a91f4adc311daca25acc99132f40f0b6e",
+      "local_path": "/Volumes/WD-SSD/Caches/daedalus-lab/references/claude-plugins-official",
+      "markdown_files": 360,
+      "license_filtered_markdown_files": 318,
+      "license": "Apache-2.0 except where a nested license says otherwise",
+      "exclusions": [
+        {
+          "path": "plugins/claude-security",
+          "markdown_files": 42,
+          "reason": "Proprietary license limited to Anthropic products; prohibited from adaptation, redistribution, and competing-product development"
+        }
+      ],
+      "priority_candidates": [
+        "plugins/frontend-design/skills/frontend-design/SKILL.md",
+        "plugins/plugin-dev/skills/skill-development/SKILL.md",
+        "plugins/code-review",
+        "plugins/pr-review-toolkit"
+      ]
+    },
+    {
+      "repository": "GoogleChrome/modern-web-guidance",
+      "url": "https://github.com/GoogleChrome/modern-web-guidance",
+      "commit": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f",
+      "local_path": "/Volumes/WD-SSD/Caches/daedalus-lab/references/modern-web-guidance",
+      "markdown_files": 238,
+      "license_filtered_markdown_files": 238,
+      "license": "Apache-2.0",
+      "existing_daedalus_skills": [
+        "specs/skills/modern-web-chrome.md"
+      ],
+      "priority_candidates": [
+        "skills/modern-web-guidance/guides/ui-components/navigation-drawer.md",
+        "skills/modern-web-guidance/guides/ui-components/dialog.md",
+        "skills/modern-web-guidance/guides/ui-components/tabs.md",
+        "skills/modern-web-guidance/guides/ui-components/persistent-toast-notifications.md"
+      ]
+    },
+    {
+      "repository": "miqdadbadjuber/anti-slop",
+      "url": "https://github.com/miqdadbadjuber/anti-slop",
+      "commit": "f07c57244fdb1bda0727bee49614cfc159899a09",
+      "local_path": "/Volumes/WD-SSD/Caches/daedalus-lab/references/anti-slop",
+      "markdown_files": 19,
+      "license_filtered_markdown_files": 19,
+      "license": "MIT",
+      "existing_daedalus_skills": [
+        "specs/skills/anti-slop.md"
+      ],
+      "priority_candidates": [
+        "skills/antislop/SKILL.md",
+        "skills/antislop-ui/SKILL.md",
+        "skills/antislop-layoutmobile/SKILL.md",
+        "skills/antislop-human/SKILL.md",
+        "skills/antislop-copywriting/SKILL.md",
+        "skills/antislop-code/SKILL.md"
+      ]
+    }
+  ],
+  "usage_rules": [
+    "Preserve source URLs, commit hashes, copyright notices, and applicable LICENSE files",
+    "Mark adapted files prominently as changed from the cited source",
+    "Select individual skills by trigger; never append the whole corpus to the static system prefix",
+    "Keep benchmark briefs and reference-model benchmark outputs out of SFT and DPO data",
+    "Only generated work that passes the deterministic and rendered quality gates may become gold data",
+    "Review additional nested licences before importing any new source path"
+  ]
+}
